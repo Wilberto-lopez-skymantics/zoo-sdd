@@ -67,6 +67,35 @@ if [ ! -f "$MCP_PATH" ]; then
     (cd "$SCRIPT_DIR/mcp-server" && npm install && npm run build)
 fi
 
+# Configure local workspace MCP settings in .roo/mcp.json
+echo "Configuring workspace MCP settings..."
+mkdir -p "$TARGET_DIR/.roo"
+WRITE_MCP=true
+if [ -f "$TARGET_DIR/.roo/mcp.json" ]; then
+    echo "Warning: .roo/mcp.json already exists in target directory."
+    read -p "Overwrite existing .roo/mcp.json? [y/N]: " confirm
+    if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
+        WRITE_MCP=false
+        echo "Skipped .roo/mcp.json configuration. Please manually configure the MCP server."
+    fi
+fi
+
+if [ "$WRITE_MCP" = true ]; then
+    cat <<EOF > "$TARGET_DIR/.roo/mcp.json"
+{
+  "mcpServers": {
+    "sdd-enterprise-tools": {
+      "command": "node",
+      "args": ["$MCP_PATH"],
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+EOF
+    echo "Created .roo/mcp.json."
+fi
+
 echo "============================================="
 echo "  Installation Successful!                  "
 echo "============================================="
@@ -75,13 +104,6 @@ echo "1. Open the project in VS Code with Zoo Code installed."
 echo "2. Switch to the 'SDD Brainstormer' mode to begin."
 echo "3. Run your new drift validator to ensure files align:"
 echo "   ./specs/.sdd/scripts/validate-icm-sync.sh"
-echo "4. Register the MCP server in Zoo Code settings:"
-echo "   Copy and paste this config block into your Zoo Code MCP settings file:"
-echo ""
-echo "   \"sdd-enterprise-tools\": {"
-echo "     \"command\": \"node\","
-echo "     \"args\": [\"$MCP_PATH\"],"
-echo "     \"disabled\": false,"
-echo "     \"autoApprove\": []"
-echo "   }"
+echo "4. The SDD MCP server is registered automatically in the workspace!"
+echo "   (Settings are loaded from local .roo/mcp.json)"
 echo "============================================="

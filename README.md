@@ -38,13 +38,10 @@ Zoo Code reads `.roomodes` in the workspace root automatically:
 5. Select the mode corresponding to your current pipeline stage.
 *Note: If the modes do not appear, make sure you have the workspace directory open as your primary VS Code root directory.*
 
-### 2. Registering the Custom MCP Server Visually
-You can register the `sdd-enterprise-tools` server through the Zoo Code user interface instead of editing JSON files manually:
-1. Open the Zoo Code panel in VS Code.
-2. Click the **Gear Icon (Settings)** in the top-right corner of the panel.
-3. Scroll down to the **Model Context Protocol (MCP)** settings section.
-4. Click the **Edit MCP Settings** button (this will automatically open the global JSON settings file in your editor).
-5. Paste the `sdd-enterprise-tools` config block into the `mcpServers` object and save the file. (Zoo Code will immediately spin up and connect to the server).
+### 2. Workspace MCP Server Auto-Configuration
+The `setup.sh` script automatically creates `.roo/mcp.json` in the target project root, pointing to your compiled MCP server. 
+* No manual configuration is required in VS Code. Zoo Code will automatically load the workspace-level MCP server on start.
+* If you need to edit these settings manually, you can edit `.roo/mcp.json` directly in the target project root.
 
 ---
 
@@ -75,9 +72,9 @@ npm run build
 ```
 
 ### 2. Register with Zoo Code
-When you run `./setup.sh <target-project>`, it will print a fully-resolved configuration block with your system's absolute paths. Copy and paste that configuration block directly into your Zoo Code settings (Gear Icon -> Edit MCP Settings).
+When you run `./setup.sh <target-project>`, it will automatically configure the server for that workspace by creating `.roo/mcp.json`.
 
-If registering manually, configure it in your global settings JSON:
+If you prefer to configure it globally so it is active across all workspaces on your machine, copy the config block from `.roo/mcp.json` and paste it into your global Zoo Code settings (Gear Icon -> Edit MCP Settings):
 
 ```json
 {
