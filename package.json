@@ -1,0 +1,21 @@
+{
+  "name": "zoo-sdd",
+  "version": "1.0.0",
+  "description": "Spec-Driven Development (SDD) workspace template and Zoo Code configuration tools",
+  "main": "index.js",
+  "scripts": {
+    "setup": "./setup.sh",
+    "validate": "./specs/.sdd/scripts/validate-icm-sync.sh"
+  },
+  "keywords": [
+    "sdd",
+    "icm",
+    "roo-code",
+    "zoo-code",
+    "spec-driven-development",
+    "ai-agent",
+    "mcp"
+  ],
+  "author": "",
+  "license": "ISC"
+}

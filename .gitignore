@@ -1,0 +1,8 @@
+# Node dependencies
+node_modules/
+
+# Compiled TypeScript output
+mcp-server/build/
+
+# OS-specific files
+.DS_Store

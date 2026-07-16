@@ -1,0 +1,6 @@
+# Ignore intermediate/temporary SDD workspace logs
+phase-integrity-check.md
+dev-swarm-reconciliation.md
+vat-checklist.md
+VAT_REPORT.md
+.wireframe-state.json
